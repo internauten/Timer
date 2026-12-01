@@ -1,0 +1,64 @@
+# Timer
+
+Eine PWA mit ablaufendem Timer. Dauer, Pause und Anzahl Wiederholungen sind einstellbar.
+Läuft unter Windows, iOS und Android, nach dem ersten Laden auch offline.
+Kein Framework, kein Build-Schritt.
+
+## Funktionen
+
+- Dauer in Stunden, Minuten und Sekunden, 1 bis 99 Wiederholungen
+- Pause zwischen den Durchgängen bis 59:59 (0 = ohne Pause), keine nach dem letzten
+- Ablaufender Ring (in der Pause blau), Anzeige von Durchgang und Gesamtrestzeit
+- Start, Anhalten, Weiter, Zurücksetzen
+- Titel je nach Zustand: «Start», «Übung», «Pause», «Ende»
+- Signalton am Ende jedes Durchgangs, eigener Ton am Ende der Pause, längeres Signal am Schluss
+- Vibration (nur Android), kurzes Aufleuchten des Bildschirms
+- Bildschirm bleibt während des Laufs an (sofern das Gerät dies unterstützt)
+- Einstellungen und laufender Timer überstehen ein Neuladen der App
+
+## Debuggen in VS Code
+
+Den Projektordner öffnen und <kbd>F5</kbd> drücken. VS Code startet den Webserver
+(Python muss im `PATH` sein) und öffnet die App in Edge. Haltepunkte in `app.js`
+wirken direkt. Chrome lässt sich in der Ansicht «Ausführen und Debuggen» wählen.
+
+Der Webserver läuft nach dem Debuggen weiter. Beenden: Befehlspalette →
+«Tasks: Aufgabe beenden».
+
+## Lokal ohne VS Code starten (Windows)
+
+```powershell
+python -m http.server 8080 --bind 127.0.0.1
+```
+
+Dann <http://localhost:8080> öffnen. Das Öffnen von `index.html` per Doppelklick
+reicht nicht, weil der Service Worker einen Webserver braucht.
+
+## Veröffentlichen
+
+Für Smartphones muss die App über **HTTPS** erreichbar sein. Es genügt, alle Dateien
+auf einen statischen Webspace zu kopieren (z. B. GitHub Pages, auch in einem
+Unterverzeichnis).
+
+## Installieren
+
+| System  | Vorgehen |
+|---------|----------|
+| Windows | In Edge oder Chrome auf das Installationssymbol in der Adressleiste klicken |
+| Android | In Chrome: Menü ⋮ → «App installieren» bzw. «Zum Startbildschirm hinzufügen» |
+| iOS     | In Safari: Teilen → «Zum Home-Bildschirm» |
+
+## Einschränkungen
+
+Eine PWA darf im Hintergrund nicht beliebig weiterarbeiten:
+
+- Die **Zeit** stimmt immer, auch nach Bildschirmsperre oder App-Wechsel.
+- **Signaltöne** sind nur verlässlich, solange die App sichtbar ist. Am PC
+  funktionieren sie in der Regel auch bei minimiertem Fenster. Auf dem Smartphone,
+  vor allem unter iOS, können sie bei gesperrtem Bildschirm oder nach einem
+  App-Wechsel ausbleiben.
+
+## Entwicklung
+
+Bei neuen Dateien die Liste `FILES` in `sw.js` ergänzen und die Versionsnummer in
+`CACHE` erhöhen.

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Timer</title>
+  <meta name="description" content="Countdown-Timer mit Wiederholungen">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Timer">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-status="idle">
+  <main>
+    <div class="display">
+      <h1 id="title" class="title" aria-live="polite">Start</h1>
+
+      <section class="dial" aria-label="Verbleibende Zeit">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="track" cx="60" cy="60" r="54"/>
+          <circle id="progress" class="progress" cx="60" cy="60" r="54" pathLength="100"/>
+        </svg>
+        <div class="readout">
+          <div id="round" class="round"></div>
+          <div id="time" class="time" role="timer">00:00</div>
+          <div id="total" class="total"></div>
+        </div>
+      </section>
+    </div>
+
+    <p id="status" class="status" aria-live="polite"></p>
+
+    <form id="settings" class="settings" novalidate>
+      <fieldset>
+        <legend>Dauer</legend>
+        <div class="duration">
+          <label><input id="hours" type="number" inputmode="numeric" min="0" max="23"><span>Std</span></label>
+          <label><input id="minutes" type="number" inputmode="numeric" min="0" max="59"><span>Min</span></label>
+          <label><input id="seconds" type="number" inputmode="numeric" min="0" max="59"><span>Sek</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="rest">
+        <legend>Pause dazwischen</legend>
+        <div class="duration two">
+          <label><input id="pauseMinutes" type="number" inputmode="numeric" min="0" max="59"><span>Min</span></label>
+          <label><input id="pauseSeconds" type="number" inputmode="numeric" min="0" max="59"><span>Sek</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Wiederholungen</legend>
+        <div class="stepper">
+          <button type="button" data-step="-1" aria-label="Eine Wiederholung weniger">−</button>
+          <input id="reps" type="number" inputmode="numeric" min="1" max="99" aria-label="Anzahl Wiederholungen">
+          <button type="button" data-step="1" aria-label="Eine Wiederholung mehr">+</button>
+        </div>
+      </fieldset>
+    </form>
+
+    <label class="toggle">
+      <input id="sound" type="checkbox">
+      <span>Signalton</span>
+    </label>
+
+    <div class="controls">
+      <button id="reset" type="button" class="secondary">Zurücksetzen</button>
+      <button id="primary" type="button" class="primary">Start</button>
+    </div>
+  </main>
+</body>
+</html>

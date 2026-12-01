@@ -1,0 +1,24 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Webserver starten",
+      "type": "process",
+      "command": "python",
+      "args": ["-u", "-m", "http.server", "8080", "--bind", "127.0.0.1"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "isBackground": true,
+      "presentation": { "reveal": "silent", "panel": "dedicated" },
+      // Meldet VS Code, wann der Server bereit ist. Fehlerzeilen werden nicht ausgewertet.
+      "problemMatcher": {
+        "owner": "webserver",
+        "pattern": { "regexp": "^(__nie__):(\\d+):(.*)$", "file": 1, "line": 2, "message": 3 },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "^Serving HTTP",
+          "endsPattern": "^Serving HTTP"
+        }
+      }
+    }
+  ]
+}

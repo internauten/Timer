@@ -1,0 +1,21 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Timer in Edge",
+      "type": "msedge",
+      "request": "launch",
+      "url": "http://localhost:8080/",
+      "webRoot": "${workspaceFolder}",
+      "preLaunchTask": "Webserver starten"
+    },
+    {
+      "name": "Timer in Chrome",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://localhost:8080/",
+      "webRoot": "${workspaceFolder}",
+      "preLaunchTask": "Webserver starten"
+    }
+  ]
+}
