@@ -1,5 +1,10 @@
 # Timer
 
+[![Live](https://img.shields.io/badge/Live-App%20%C3%B6ffnen-0d9488?logo=githubpages&logoColor=white)](https://internauten.github.io/Timer/)
+[![PWA](https://img.shields.io/badge/PWA-installierbar-5a0fc8?logo=pwa&logoColor=white)](https://web.dev/explore/progressive-web-apps)
+[![Health](https://img.shields.io/website?url=https%3A%2F%2Finternauten.github.io%2FTimer%2F&label=Health&up_message=online&down_message=offline&up_color=brightgreen)](https://internauten.github.io/Timer/)
+[![Sponsor](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/internauten)
+
 Eine PWA mit ablaufendem Timer. Dauer, Pause und Anzahl Wiederholungen sind einstellbar.
 Läuft unter Windows, iOS und Android, nach dem ersten Laden auch offline.
 Kein Framework, kein Build-Schritt.
