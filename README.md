@@ -22,6 +22,8 @@ Kein Framework, kein Build-Schritt.
 - Bildschirm bleibt während des Laufs an (sofern das Gerät dies unterstützt)
 - Einstellungen und laufender Timer überstehen ein Neuladen der App
 
+![Timer](./img/Timer.mp4)
+
 ## Debuggen in VS Code
 
 Den Projektordner öffnen und <kbd>F5</kbd> drücken. VS Code startet den Webserver
