@@ -22,7 +22,7 @@ Kein Framework, kein Build-Schritt.
 - Bildschirm bleibt während des Laufs an (sofern das Gerät dies unterstützt)
 - Einstellungen und laufender Timer überstehen ein Neuladen der App
 
-![Timer](./img/Timer.mp4)
+![Timer](./img/TimerKlein.gif)
 
 ## Debuggen in VS Code
 
