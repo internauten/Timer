@@ -29,16 +29,31 @@
 
 [hidden] { display: none !important; }
 
-html { background: var(--bg); }
+/*
+ * Alle Masse sind in rem angegeben. Die Grundschrift richtet sich nach dem
+ * Bildschirm, dadurch wächst und schrumpft die ganze Oberfläche mit. Massgebend
+ * ist die Höhe (50rem passen hinein); nur auf sehr schmalen Bildschirmen
+ * begrenzt die Breite (24rem).
+ */
+html {
+  --safe-height: calc(100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  background: var(--bg);
+  font-size: min(var(--safe-height) / 50, 100vw / 24);
+}
+
+@supports (height: 100dvh) {
+  html { --safe-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+}
 
 body {
   margin: 0;
-  min-height: 100vh;
-  min-height: 100dvh;
+  height: 100vh;
+  height: 100dvh;
   display: flex;
   background: var(--bg);
   color: var(--text);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1rem;
   padding:
     env(safe-area-inset-top) env(safe-area-inset-right)
     env(safe-area-inset-bottom) env(safe-area-inset-left);
@@ -52,8 +67,9 @@ body.flash { animation: flash 0.9s ease-out; }
 }
 
 main {
-  width: min(100%, 26rem);
-  margin: auto;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
   padding: 1rem;
   display: flex;
   flex-direction: column;
@@ -61,7 +77,10 @@ main {
   gap: 1rem;
 }
 
+/* Die Anzeige erhält allen Platz, den die Bedienelemente übrig lassen. */
 .display {
+  flex: 1;
+  min-height: 0;
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -81,16 +100,22 @@ body[data-status="paused"] .title { color: var(--accent); }
 body[data-status][data-phase="rest"] .title { color: var(--rest); }
 body[data-status="done"] .title { color: var(--done); }
 
+.stage {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+
+/* Der grösste Kreis, der in die Bühne passt. */
 .dial {
   position: relative;
-  width: min(100%, 20rem, 38vh);
-  min-width: 14rem;
+  width: min(100cqw, 100cqh);
   aspect-ratio: 1;
   container-type: inline-size;
 }
-
-/* Während der Timer läuft, ist mehr Platz für die Anzeige. */
-body:not([data-status="idle"]) .dial { width: min(100%, 24rem, 65vh); }
 
 .dial svg {
   width: 100%;
@@ -119,7 +144,7 @@ body:not([data-status="idle"]) .dial { width: min(100%, 24rem, 65vh); }
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.25rem;
+  gap: 2cqi;
   font-variant-numeric: tabular-nums;
 }
 
@@ -131,10 +156,10 @@ body:not([data-status="idle"]) .dial { width: min(100%, 24rem, 65vh); }
 
 .time.long { font-size: 17cqi; }
 
-.round { font-size: 1rem; }
+.round { font-size: 7cqi; }
 
 .total {
-  font-size: 0.85rem;
+  font-size: 5.5cqi;
   color: var(--muted);
 }
 
@@ -152,8 +177,10 @@ body[data-phase="rest"] .round { color: var(--rest); font-weight: 700; }
 body[data-status="done"] .progress { stroke: var(--done); }
 body[data-status="paused"] .time { opacity: 0.55; }
 
+.settings,
+.controls { width: min(100%, 24rem); }
+
 .settings {
-  width: 100%;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -254,7 +281,6 @@ button:disabled {
 }
 
 .controls {
-  width: 100%;
   display: grid;
   grid-template-columns: 1fr 1.4fr;
   gap: 0.75rem;
@@ -269,19 +295,27 @@ button:disabled {
   font-weight: 700;
 }
 
-/* Querformat auf Telefonen: Anzeige links, Bedienung rechts. */
-@media (orientation: landscape) and (max-height: 34rem) {
+/* Breite Bildschirme: Anzeige links in voller Höhe, Bedienung rechts. */
+@media (min-aspect-ratio: 5/4) {
+  html { font-size: min(var(--safe-height) / 26, 100vw / 50); }
+
   main {
-    width: min(100%, 52rem);
+    --panel: 26rem;
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-columns: minmax(0, 100vh) var(--panel);
+    grid-template-rows: 1fr repeat(4, auto) 1fr;
+    justify-content: center;
+    justify-items: center;
     column-gap: 2rem;
     row-gap: 0.25rem;
-    padding-block: 0.25rem;
-    grid-template-rows: 1fr repeat(4, auto) 1fr;
-    align-content: center;
-    justify-items: center;
+    padding-block: 0.5rem;
   }
+
+  /* Ohne Einstellungen braucht die Bedienung weniger Breite. */
+  body:not([data-status="idle"]) main { --panel: 20rem; }
+
+  .settings,
+  .controls { width: 100%; }
 
   /* Pause und Wiederholungen nebeneinander, damit alles in die Höhe passt. */
   .settings {
@@ -301,18 +335,11 @@ button:disabled {
   .display {
     grid-column: 1;
     grid-row: 1 / -1;
-    align-self: center;
-    width: auto;
+    align-self: stretch;
     gap: 0.25rem;
   }
 
   .title { font-size: 1.5rem; }
-
-  .dial,
-  body:not([data-status="idle"]) .dial {
-    width: min(42vw, 72vh);
-    min-width: 0;
-  }
 
   main > :not(.display) { grid-column: 2; }
 }

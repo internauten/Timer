@@ -11,6 +11,7 @@ Kein Framework, kein Build-Schritt.
 - Ablaufender Ring (in der Pause blau), Anzeige von Durchgang und Gesamtrestzeit
 - Start, Anhalten, Weiter, Zurücksetzen
 - Titel je nach Zustand: «Start», «Übung», «Pause», «Ende»
+- Die Oberfläche passt sich der Bildschirmhöhe an, alles ist ohne Scrollen sichtbar
 - Signalton am Ende jedes Durchgangs, eigener Ton am Ende der Pause, längeres Signal am Schluss
 - Vibration (nur Android), kurzes Aufleuchten des Bildschirms
 - Bildschirm bleibt während des Laufs an (sofern das Gerät dies unterstützt)
