@@ -423,6 +423,19 @@ ui.primary.addEventListener('click', () => {
 
 ui.reset.addEventListener('click', reset);
 
+/* ---------- Hilfe ---------- */
+
+const helpDialog = $('helpDialog');
+if (typeof helpDialog.showModal === 'function') {
+  $('help').addEventListener('click', () => helpDialog.showModal());
+  // Ein Klick neben das Fenster (auf den abgedunkelten Hintergrund) schliesst es.
+  helpDialog.addEventListener('click', (event) => {
+    if (event.target === helpDialog) helpDialog.close();
+  });
+} else {
+  $('help').hidden = true;
+}
+
 /* ---------- Lebenszyklus ---------- */
 
 document.addEventListener('visibilitychange', () => {

@@ -9,6 +9,8 @@ Eine PWA mit ablaufendem Timer. Dauer, Pause und Anzahl Wiederholungen sind eins
 Läuft unter Windows, iOS und Android, nach dem ersten Laden auch offline.
 Kein Framework, kein Build-Schritt.
 
+**App: <https://internauten.github.io/Timer/>**
+
 ## Funktionen
 
 - Dauer in Stunden, Minuten und Sekunden, 1 bis 99 Wiederholungen
@@ -21,34 +23,13 @@ Kein Framework, kein Build-Schritt.
 - Vibration (nur Android), kurzes Aufleuchten des Bildschirms
 - Bildschirm bleibt während des Laufs an (sofern das Gerät dies unterstützt)
 - Einstellungen und laufender Timer überstehen ein Neuladen der App
+- Hilfe-Knopf «?» oben rechts mit der Installationsanleitung
 
 ![Timer](./img/TimerKlein.gif)
 
-## Debuggen in VS Code
+## Verwenden
 
-Den Projektordner öffnen und <kbd>F5</kbd> drücken. VS Code startet den Webserver
-(Python muss im `PATH` sein) und öffnet die App in Edge. Haltepunkte in `app.js`
-wirken direkt. Chrome lässt sich in der Ansicht «Ausführen und Debuggen» wählen.
-
-Der Webserver läuft nach dem Debuggen weiter. Beenden: Befehlspalette →
-«Tasks: Aufgabe beenden».
-
-## Lokal ohne VS Code starten (Windows)
-
-```powershell
-python -m http.server 8080 --bind 127.0.0.1
-```
-
-Dann <http://localhost:8080> öffnen. Das Öffnen von `index.html` per Doppelklick
-reicht nicht, weil der Service Worker einen Webserver braucht.
-
-## Veröffentlichen
-
-Für Smartphones muss die App über **HTTPS** erreichbar sein. Es genügt, alle Dateien
-auf einen statischen Webspace zu kopieren (z. B. GitHub Pages, auch in einem
-Unterverzeichnis).
-
-## Installieren
+Die App unter <https://internauten.github.io/Timer/> öffnen. Zum Installieren:
 
 | System  | Vorgehen |
 |---------|----------|
@@ -67,6 +48,38 @@ Eine PWA darf im Hintergrund nicht beliebig weiterarbeiten:
   App-Wechsel ausbleiben.
 
 ## Entwicklung
+
+Die folgenden Schritte brauchen nur, wer die App weiterentwickelt. Zum Benutzen
+genügt die Adresse oben.
+
+### Lokal starten (Windows)
+
+Python muss im `PATH` sein.
+
+```powershell
+python -m http.server 8080 --bind 127.0.0.1
+```
+
+Dann <http://localhost:8080> öffnen. Das Öffnen von `index.html` per Doppelklick
+reicht nicht, weil der Service Worker einen Webserver braucht.
+
+### Debuggen in VS Code
+
+Den Projektordner öffnen und <kbd>F5</kbd> drücken. VS Code startet den Webserver
+und öffnet die App in Edge. Haltepunkte in `app.js` wirken direkt. Chrome lässt
+sich in der Ansicht «Ausführen und Debuggen» wählen.
+
+Der Webserver läuft nach dem Debuggen weiter. Beenden: Befehlspalette →
+«Tasks: Aufgabe beenden».
+
+### Veröffentlichen
+
+Ein Push auf `main` veröffentlicht die App automatisch über GitHub Pages
+(Workflow `.github/workflows/static.yml`). Das dauert etwa eine Minute.
+Bei einem anderen Hoster muss die App über **HTTPS** erreichbar sein, ein
+Unterverzeichnis ist möglich.
+
+### Hinweise
 
 Bei neuen Dateien die Liste `FILES` in `sw.js` ergänzen und die Versionsnummer in
 `CACHE` erhöhen.

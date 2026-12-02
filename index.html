@@ -18,6 +18,8 @@
 </head>
 <body data-status="idle">
   <main>
+    <button id="help" type="button" class="help" aria-label="Hilfe" aria-haspopup="dialog">?</button>
+
     <div class="display">
       <h1 id="title" class="title" aria-live="polite">Start</h1>
 
@@ -74,5 +76,22 @@
       <button id="primary" type="button" class="primary">Start</button>
     </div>
   </main>
+
+  <dialog id="helpDialog" class="dialog" aria-labelledby="helpTitle">
+    <div class="sheet">
+      <h2 id="helpTitle">App installieren</h2>
+      <dl>
+        <dt>Windows</dt>
+        <dd>In Edge oder Chrome auf das Installationssymbol in der Adressleiste klicken.</dd>
+        <dt>Android</dt>
+        <dd>In Chrome: Menü ⋮ → «App installieren» bzw. «Zum Startbildschirm hinzufügen».</dd>
+        <dt>iOS</dt>
+        <dd>In Safari: Teilen → «Zum Home-Bildschirm».</dd>
+      </dl>
+      <form method="dialog">
+        <button class="primary">Schliessen</button>
+      </form>
+    </div>
+  </dialog>
 </body>
 </html>
